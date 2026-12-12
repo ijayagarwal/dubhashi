@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: dubhashi
+    runtime: node
+    plan: free
+    buildCommand: echo "no dependencies"
+    startCommand: node server.js
+    healthCheckPath: /api/config
+    envVars:
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: DEMO_MINUTE_SECONDS
+        value: "10"
+      - key: USE_TEST_CLOCK
+        value: "true"
+      - key: PILOT_CREDIT_CENTS
+        value: "1000"
+      - key: ONBOARDING_FEE_CENTS
+        value: "0"

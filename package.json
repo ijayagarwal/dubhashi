@@ -1,0 +1,15 @@
+{
+  "name": "dubhashi",
+  "version": "1.0.0",
+  "description": "Indian-language interpreters on tap: AI instantly, certified humans for high-stakes moments, billed per minute with Stripe Billing meters.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node scripts/setup-stripe.js",
+    "listen": "stripe listen --forward-to localhost:4242/webhook",
+    "mock": "node scripts/mock-stripe.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": {}
+}
