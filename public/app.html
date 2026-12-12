@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubhashi · Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><span class="mark">द</span>Dubhashi<small>console</small></a>
+  <span id="orgName" class="muted"></span>
+  <span id="orgStatus"></span>
+  <span class="spacer"></span>
+  <span id="cfgPills"></span>
+  <a href="/interpreter" target="_blank"><button class="ghost small">Interpreter console ↗</button></a>
+  <button id="portalBtn" class="ghost small hidden">Billing portal</button>
+  <button id="switchOrg" class="ghost small hidden" title="Start a fresh demo organisation">New org</button>
+</div></header>
+
+<main class="wrap">
+  <!-- Onboarding -->
+  <section id="onboard" class="hidden">
+    <div class="hero-mini">
+      <h1>Set up interpreting for your organisation</h1>
+      <p class="muted">Save a card once with Stripe Checkout. You pay only for minutes connected, monthly in arrears.</p>
+    </div>
+    <div class="card onb stack">
+      <div class="row">
+        <div><label>Organisation</label><input id="fName" value="Riverside Community Hospital NHS Trust"></div>
+      </div>
+      <div class="row">
+        <div><label>Billing email</label><input id="fEmail" value="interpreting@riverside-demo.nhs.example"></div>
+        <div><label>Sector</label><select id="fSector"><option>Healthcare</option><option>Local council</option><option>Courts &amp; tribunals</option><option>Police</option><option>Social care</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Country</label><select id="fCountry">
+          <option value="GB|Europe/London">United Kingdom</option>
+          <option value="US|America/New_York">United States (East)</option>
+          <option value="CA|America/Toronto">Canada</option>
+          <option value="AU|Australia/Sydney">Australia</option>
+          <option value="AE|Asia/Dubai">UAE</option>
+        </select></div>
+      </div>
+      <div class="banner info small">Test card: <b>4242 4242 4242 4242</b>, any future date, any CVC. Nothing is charged at signup.</div>
+      <button id="startCheckout" class="saffron">Continue to Stripe Checkout →</button>
+      <p id="cfgWarn" class="banner warn hidden"></p>
+    </div>
+  </section>
+
+  <!-- Console -->
+  <section id="console" class="grid hidden">
+    <div class="stack">
+      <div id="pastDue" class="banner bad hidden">❌ Your last invoice failed. AI interpreting stays on for patient safety, but certified human interpreters are paused. <button class="small red" id="fixCard">Update card</button> <button class="small ghost" id="retryPay">Retry payment</button></div>
+
+      <!-- New call -->
+      <div class="card" id="newCallCard">
+        <h2>📞 New interpreted call</h2>
+        <div class="row">
+          <div><label>Client language</label><select id="cLang"></select></div>
+          <div><label>Department</label><select id="cDept"><option>A&amp;E</option><option>Maternity</option><option>Outpatients</option><option>Oncology</option><option>GP surgery</option><option>Pharmacy</option><option>Housing office</option><option>Family court</option></select></div>
+          <div><label>Staff member</label><input id="cStaff" value="Nurse Jones"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="switch shrink"><input type="checkbox" id="cAfter"> Simulate after-hours</label>
+          <label class="switch shrink"><input type="checkbox" id="cAuto" checked> Auto-request human on high-stakes moments</label>
+          <span></span>
+          <button class="saffron shrink" id="startCall">Start call — AI joins instantly</button>
+        </div>
+      </div>
+
+      <!-- Live call -->
+      <div class="card hidden" id="liveCard">
+        <div class="callhead">
+          <span class="ref" id="lRef"></span>
+          <span id="lLang" class="pill"></span>
+          <span id="lMode"></span>
+          <span class="spacer"></span>
+          <span class="timer" id="lTimer">00:00</span>
+        </div>
+        <div class="meterbox" style="margin:10px 0">
+          <div class="m">AI minutes<b id="mAi">0</b></div>
+          <div class="m">Human minutes<b id="mHuman">0</b></div>
+          <div class="m">Running cost<b id="mCost">$0.00</b></div>
+          <div class="m muted" id="mUnit"></div>
+        </div>
+        <div id="riskBar" class="riskbar hidden"><span>⚠️ <b>High-stakes moment</b> <span id="riskWhy"></span></span><span class="spacer"></span><button class="small red" id="escalateBtn">Bring in certified interpreter</button></div>
+        <div id="waitBar" class="banner warn hidden" style="margin-top:8px">⏳ Certified interpreter requested. AI keeps interpreting until they join… <span id="waitT" class="timer"></span></div>
+        <div class="transcript" id="transcript" style="margin-top:10px"></div>
+        <div class="talk" style="margin-top:10px">
+          <button id="talkStaff" class="teal">🎙 Staff speaks (English)</button>
+          <button id="talkClient" class="saffron">🎙 <span id="clientLangBtn">Client speaks</span></button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <select id="typeSpeaker" class="shrink" style="width:140px"><option value="staff">Staff says</option><option value="client">Client says</option></select>
+          <input id="typeText" placeholder="…or type a sentence (works without a mic, in a noisy room)">
+          <button id="typeSend" class="shrink">Interpret</button>
+        </div>
+        <div id="chips" class="chips"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="ghost shrink" id="manualEscalate">🙋 Request human interpreter</button>
+          <span></span>
+          <button class="red shrink" id="endCall">End call &amp; bill</button>
+        </div>
+      </div>
+
+      <!-- Calls -->
+      <div class="card">
+        <h2>Calls this period <span class="spacer"></span><span class="muted small">Unbilled calls can be voided; invoiced calls get a credit note</span></h2>
+        <div style="overflow:auto;max-height:520px"><table class="tbl" id="callsTbl"></table></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <h2>💳 Billing — this period <span class="spacer"></span><span id="periodLbl" class="muted small"></span></h2>
+        <div class="kpis">
+          <div class="kpi"><div class="l">AI min</div><div class="v" id="kAi">0</div></div>
+          <div class="kpi"><div class="l">Human min</div><div class="v" id="kHuman">0</div></div>
+          <div class="kpi"><div class="l">After-hrs</div><div class="v" id="kAfter">0</div></div>
+          <div class="kpi big"><div class="l">Estimate</div><div class="v" id="kTotal">$0</div></div>
+        </div>
+        <div class="muted small" style="margin:8px 0" id="creditLbl"></div>
+        <div class="card" style="box-shadow:none;padding:12px;background:var(--paper)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b class="small">Stripe upcoming invoice (live preview)</b><span class="spacer" style="flex:1"></span><button class="ghost small" id="previewBtn">Refresh</button></div>
+          <div class="preview" id="preview"><span class="muted small">Click refresh to ask Stripe what this month's invoice looks like right now.</span></div>
+        </div>
+        <div class="btns" style="margin-top:12px">
+          <button class="ghost small" id="seedBtn">＋ Seed a month of traffic (28 calls)</button>
+          <button class="small" id="closeBtn">⏩ Close billing period (test clock)</button>
+          <button class="ghost small" id="failBtn">🧪 Simulate declined card</button>
+          <button class="ghost small" id="refreshInv">↻ Invoices</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧾 Invoices</h2>
+        <div id="invoices"><div class="empty small">No invoices yet. Close the billing period to generate one.</div></div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Live events <span class="spacer"></span><span class="muted small">Stripe API · webhooks · AI</span></h2>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>

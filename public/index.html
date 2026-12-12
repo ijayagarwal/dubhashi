@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubhashi — Indian-language interpreters on tap, billed by the minute</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="landing">
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><span class="mark">द</span>Dubhashi</a>
+  <span class="spacer"></span>
+  <a href="/interpreter"><button class="ghost small">Interpreter console</button></a>
+  <a href="/app"><button class="small">Open console</button></a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="pill human">दुभाषिया · “one who speaks two languages”</span>
+    <h1>A Punjabi interpreter in <em>0 seconds</em>.<br>A certified one in under 60.</h1>
+    <p class="lede">Hospitals, councils and courts in the UK, US and Canada wait hours for Tamil, Punjabi, Bengali or Gujarati interpreters, and pay for blocks of time they don't use. Dubhashi puts an AI interpreter on the line instantly. When the AI hears consent, a medication dose, a diagnosis or a legal statement, it brings in a certified human interpreter in India. You pay per minute connected.</p>
+    <div class="cta"><a href="/app"><button class="saffron">Try the console →</button></a><a href="#pricing"><button class="ghost">See pricing</button></a></div>
+  </section>
+
+  <section>
+    <div class="cols3">
+      <div class="card"><div class="stat">£66m</div><p class="muted">NHS spend on translation &amp; interpreting in 2019/20 (FOI study of all 244 trusts), growing ~6% a year.</p></div>
+      <div class="card"><div class="stat">$1–4/min</div><p class="muted">What phone interpreting costs US hospitals today. Rare South Asian languages often need booking ahead.</p></div>
+      <div class="card"><div class="stat">Most</div><p class="muted">of an interpreted encounter is routine (names, dates, directions, history). That's the part AI can handle, with a human ready for the moments that matter.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>How a call works</h3>
+    <div class="flow">
+      <div class="step"><b>1 · Instant</b>A nurse taps <i>Punjabi</i>. The AI interpreter joins straight away: speech → faithful translation → speech, with a back-translation the clinician can check.</div>
+      <div class="step"><b>2 · Triage</b>Each utterance is risk-scored. Consent, doses, diagnosis, safeguarding or legal rights → <i>“bring in a certified interpreter”</i>.</div>
+      <div class="step"><b>3 · Human in &lt;60s</b>A certified interpreter in Amritsar accepts, sees the transcript so far, and approves or corrects every AI draft before it's spoken.</div>
+      <div class="step"><b>4 · Billed by the minute</b>AI and human minutes go to separate Stripe meters. Every call appears on the monthly invoice. Disputed calls are voided or credited automatically.</div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h3>Pay per minute connected. No blocks, no minimums.</h3>
+    <div class="cols3">
+      <div class="card"><div class="muted small">AI interpreter</div><div class="price">$0.25<small>/min</small></div><p class="muted small">Instant, 24/7, 10 Indian languages. Back-translation on every line.</p></div>
+      <div class="card"><div class="muted small">Certified human interpreter</div><div class="price">$0.95<small>/min</small></div><p class="muted small">Drops to <b>$0.75/min</b> after 1,000 min a month (graduated tiers). Joins in under 60s.</p></div>
+      <div class="card"><div class="muted small">After-hours human</div><div class="price">$1.45<small>/min</small></div><p class="muted small">Nights and weekends in <i>your</i> timezone, which is daytime for our interpreters in India.</p></div>
+    </div>
+    <p class="muted small">Calls where nobody speaks are never billed. Every call is itemised on your invoice. A call that drops is voided before invoicing, or credited on the next invoice if it was already billed.</p>
+  </section>
+
+  <section>
+    <h3>Built on Stripe Billing</h3>
+    <div class="cols2">
+      <div class="card small">
+        <b>Checkout (subscription mode)</b> saves the card and starts a subscription with 3 metered prices.<br>
+        <b>Billing Meters</b>: AI, human and after-hours minutes, sent as meter events when each call ends.<br>
+        <b>Graduated tiered pricing</b> for volume discounts on human minutes.<br>
+        <b>Billing credit grant</b>: pilot credit applied to metered usage.<br>
+        <b>Invoice preview</b> shows the live running bill.
+      </div>
+      <div class="card small">
+        <b>Webhooks</b>: <code>invoice.created</code> writes every call onto the draft invoice as its own line; <code>invoice.paid</code> and <code>invoice.payment_failed</code> drive account state (a failed payment pauses human escalation).<br>
+        <b>Meter event adjustments</b> cancel a disputed call that hasn't been invoiced yet.<br>
+        <b>Credit notes</b> handle disputed calls that were already invoiced.<br>
+        <b>Customer Portal</b> for card updates and invoice history. <b>Test clocks</b> close the month on demand.
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Dubhashi · built for Make it Count (Stripe × The Product Folks) · Interpreters are employed in India and paid via payroll. No marketplace payouts.</div></footer>
+</body>
+</html>

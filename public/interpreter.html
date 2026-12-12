@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubhashi · Interpreter console</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><span class="mark">द</span>Dubhashi<small>interpreter · India</small></a>
+  <span class="spacer"></span>
+  <input id="iName" style="width:260px" value="Harpreet Kaur · Amritsar (certified)">
+  <span class="pill ok"><span class="dot live"></span>Online</span>
+</div></header>
+<main class="wrap grid">
+  <div class="stack">
+    <div class="card" id="activeCard">
+      <h2>🎧 Active call <span class="spacer"></span><span id="aMeta" class="muted small"></span></h2>
+      <div id="active"><div class="empty">Accept a request from the queue. You'll see the full AI transcript so far, then approve or correct each AI draft before it is spoken.</div></div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card">
+      <h2>📥 Requests from hospitals &amp; courts abroad</h2>
+      <div id="queue" class="stack"></div>
+    </div>
+    <div class="card small muted">
+      <b>How you're paid:</b> per human minute connected, in INR via payroll (Dubhashi employs interpreters; no marketplace payouts through Stripe).
+      AI drafts every line, so one interpreter can cover more calls, which keeps the human rate at $0.95/min.
+    </div>
+  </div>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/interpreter.js"></script>
+</body>
+</html>
